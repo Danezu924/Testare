@@ -27,6 +27,7 @@ public class FormTest {
         formPom.pause(1000);
         formPom.clickPracticeForm();
 
+
         System.out.println("Finish Test");
     }
 

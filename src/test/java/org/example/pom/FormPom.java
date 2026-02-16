@@ -14,9 +14,33 @@ public class FormPom {
     @FindBy(xpath = "//*[text()='Practice Form']")
     WebElement practiceForm;
 
+    @FindBy(id = "firstName")
+    WebElement firstName;
+
+    @FindBy(id = "lastName")
+    WebElement lastName;
+
+    @FindBy(id = "userEmail")
+    WebElement userEmail;
+
     public FormPom(WebDriver driverParam){
         driver = driverParam;
         PageFactory.initElements(driverParam, this);
+    }
+
+    public void setFirstName(String firstNameParam){
+        firstName.clear();
+        firstName.sendKeys(firstNameParam);
+    }
+
+    public void setLastName(String lastNameParam){
+        lastName.clear();
+        lastName.sendKeys(lastNameParam);
+    }
+
+    public void setUserEmail(String userEmailParam){
+        userEmail.clear();
+        userEmail.sendKeys(userEmailParam);
     }
 
     public void clickForms(){

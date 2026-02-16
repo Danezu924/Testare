@@ -10,6 +10,10 @@ import org.testng.annotations.Test;
 public class FormTest {
     public static WebDriver driver;
     public static String Url="https://demoqa.com/";
+    public static String FirstName = "Adrian";
+    public static String LastName = "Tocarciuc";
+    public static String Email = "adrian@gmail.com";
+    public static String Gender = "Male";
 
     @BeforeMethod
     public void beforeMethod() {
@@ -26,7 +30,10 @@ public class FormTest {
         formPom.clickForms();
         formPom.pause(1000);
         formPom.clickPracticeForm();
-
+        formPom.setFirstName(FirstName);
+        formPom.setLastName(LastName);
+        formPom.setUserEmail(Email);
+        formPom.setGender(Gender);
 
         System.out.println("Finish Test");
     }

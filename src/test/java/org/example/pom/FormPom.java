@@ -1,13 +1,19 @@
 package org.example.pom;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class FormPom {
 
-    public static WebDriver driver;
+    private WebDriver driver;
     @FindBy(xpath = "//*[text()='Forms']")
     WebElement form;
 
@@ -28,6 +34,11 @@ public class FormPom {
         PageFactory.initElements(driverParam, this);
     }
 
+    public void setGender(String genderParam){
+        WebElement gender = driver.findElement(By.xpath("//*[@id='genterWrapper']//label[text()='" + genderParam + "']"));
+        gender.click();
+    }
+
     public void setFirstName(String firstNameParam){
         firstName.clear();
         firstName.sendKeys(firstNameParam);
@@ -44,6 +55,15 @@ public class FormPom {
     }
 
     public void clickForms(){
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeScript("document.querySelector('.ad-container')?.remove();");
+        js.executeScript("arguments[0].scrollIntoView(true);", form);
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.elementToBeClickable(form));
+
         form.click();
     }
 

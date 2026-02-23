@@ -1,45 +1,80 @@
 package org.example.testng;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.example.pom.FormPom;
 import org.example.utils.Driver;
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.net.MalformedURLException;
+
 public class FormTest {
+
+    private static final Logger logger = LogManager.getLogger(FormTest.class);
+
     public static WebDriver driver;
-    public static String Url="https://demoqa.com/";
+    public static String Url = "https://demoqa.com/";
     public static String FirstName = "Adrian";
     public static String LastName = "Tocarciuc";
     public static String Email = "adrian@gmail.com";
     public static String Gender = "Male";
+    public static String NUMBER = "0123456789";
+    public static String DATE = "23 Apr 2001";
+    public static String SUBJECT = "Maths";
+    public static String HOBBY = "Sports";
+    public static String STATE = "Rajasthan";
+    public static String CITY = "Jaipur";
 
     @BeforeMethod
-    public void beforeMethod() {
-        driver = Driver.getAutoLocalDriver();
+    public void beforeMethod() throws MalformedURLException {
+        logger.info("Start Before Method");
+//        driver = Driver.getAutoLocalDriver();
+        driver = Driver.getRemoteDriver();
         driver.manage().window().maximize();
     }
 
     @Test
-    public void studenFormTest() throws InterruptedException {
-        System.out.println("Start Test");
+    public void studentFormTest() throws InterruptedException {
+        logger.info("Start Test");
+
         driver.get(Url);
+
         FormPom formPom = new FormPom(driver);
-        formPom.pause(1000);
+
+        formPom.pause(2000);
         formPom.clickForms();
-        formPom.pause(1000);
+        formPom.pause(2000);
         formPom.clickPracticeForm();
+        formPom.pause(2000);
+
         formPom.setFirstName(FirstName);
+        logger.info("First Name set");
+
         formPom.setLastName(LastName);
         formPom.setUserEmail(Email);
         formPom.setGender(Gender);
+        formPom.setUserNumber(NUMBER);
+        formPom.setDate(DATE);
+        formPom.setSubject(SUBJECT);
+        formPom.setHobby(HOBBY);
+        formPom.setState(STATE);
+        formPom.setCity(CITY);
+        formPom.clickSubmit();
 
-        System.out.println("Finish Test");
+        String actualName = formPom.getFinalData("Student Name");
+
+        Assert.assertEquals(actualName, FirstName + " " + LastName);
+
+        logger.info("Finish Test");
     }
 
     @AfterMethod
-    public void aftertMethod() {
+    public void afterMethod() {
+        logger.info("Start After Method");
         driver.quit();
     }
 }

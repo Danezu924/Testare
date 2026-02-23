@@ -1,9 +1,7 @@
 package org.example.pom;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.example.utils.Utils;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -11,9 +9,13 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+//import static jdk.internal.agent.Agent.getText;
+
 public class FormPom {
 
     private WebDriver driver;
+    public JavascriptExecutor js;
+
     @FindBy(xpath = "//*[text()='Forms']")
     WebElement form;
 
@@ -29,13 +31,84 @@ public class FormPom {
     @FindBy(id = "userEmail")
     WebElement userEmail;
 
+    @FindBy(id = "userNumber")
+    WebElement userNumber;
+
+    @FindBy(id = "subjectsInput")
+    WebElement subjectsInput;
+
+    @FindBy(id = "dateOfBirthInput")
+    WebElement dateOfBirthInput;
+
+    @FindBy(id = "state")
+    WebElement state;
+
+    @FindBy(id = "city")
+    WebElement city;
+
+    @FindBy(id = "submit")
+    WebElement submit;
+
     public FormPom(WebDriver driverParam){
         driver = driverParam;
+        js = (JavascriptExecutor) driver;
         PageFactory.initElements(driverParam, this);
     }
 
+    public void clickSubmit() {
+        submit.click();
+    }
+
+    public String getFinalData(String labelParam){
+        Utils.explicitWait(driver, ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//table//*[text()=' " +labelParam +"']/../*[2]")), 10);
+        WebElement name = driver.findElement(By.xpath("//table//*[text()=' " +labelParam +"']/../*[2]"));
+        return name.getText();}
+
+    public void setState(String stateParam){
+        scrollToElement(state);
+        state.click();
+        WebElement dropstate = driver.findElement(
+                By.xpath("//*[text()='" + stateParam + "']")
+        );
+        dropstate.click();
+    }
+
+    public void setCity(String cityParam){
+        city.click();
+        WebElement dropCity = driver.findElement(
+                By.xpath("//*[text()='" + cityParam + "']")
+        );
+        dropCity.click();
+    }
+
+    public void setHobby(String hobbyParam){
+        WebElement hobby = driver.findElement(
+                By.xpath("//*[@id='hobbiesWrapper']//label[text()='" + hobbyParam + "']")
+        );
+        hobby.click();
+    }
+
+    public void setUserNumber(String numberParam){
+        userNumber.clear();
+        userNumber.sendKeys(numberParam);
+    }
+
+    public void setSubject(String subjectParam){
+        subjectsInput.clear();
+        subjectsInput.sendKeys(subjectParam);
+        subjectsInput.sendKeys(Keys.ENTER);
+    }
+
+    public void setDate(String dateParam){
+        dateOfBirthInput.sendKeys(Keys.CONTROL, "a");
+        dateOfBirthInput.sendKeys(dateParam);
+        dateOfBirthInput.sendKeys(Keys.ENTER);
+    }
+
     public void setGender(String genderParam){
-        WebElement gender = driver.findElement(By.xpath("//*[@id='genterWrapper']//label[text()='" + genderParam + "']"));
+        WebElement gender = driver.findElement(
+                By.xpath("//*[@id='genterWrapper']//label[text()='" + genderParam + "']")
+        );
         gender.click();
     }
 
@@ -55,9 +128,6 @@ public class FormPom {
     }
 
     public void clickForms(){
-
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-
         js.executeScript("document.querySelector('.ad-container')?.remove();");
         js.executeScript("arguments[0].scrollIntoView(true);", form);
 
@@ -73,5 +143,25 @@ public class FormPom {
 
     public void pause(int msParam) throws InterruptedException {
         Thread.sleep(msParam);
+    }
+
+    public void scrollToElement(WebElement element) {
+        js.executeScript("arguments[0].scrollIntoView(true);", element);
+    }
+
+    public void closeAdvert() {
+        try {
+            js.executeScript(
+                    "var elem = document.evaluate(\"//*[@id='adplus-anchor']\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;" +
+                            "if(elem) elem.remove();"
+            );
+        } catch (Exception ignored) {}
+
+        try {
+            js.executeScript(
+                    "var elem = document.evaluate(\"//footer\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;" +
+                            "if(elem) elem.remove();"
+            );
+        } catch (Exception ignored) {}
     }
 }

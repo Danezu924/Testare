@@ -54,7 +54,4 @@ public class Driver {
         RemoteWebDriver driver = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), options);
         return driver;
     }
-
-
-
 }

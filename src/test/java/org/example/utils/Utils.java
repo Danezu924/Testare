@@ -1,5 +1,6 @@
 package org.example.utils;
 
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -14,7 +15,7 @@ import org.slf4j.LoggerFactory;
 import java.time.Duration;
 import java.util.function.Function;
 public class Utils {
-    private static final Logger logger = (Logger) LoggerFactory.getLogger(Utils.class);
+    private static final Logger logger = LogManager.getLogger(Utils.class);
 
     private static final long DEFAULT_TIMEOUT = 10;
 

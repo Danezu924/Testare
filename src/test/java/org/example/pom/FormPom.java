@@ -60,9 +60,10 @@ public class FormPom {
     }
 
     public String getFinalData(String labelParam){
-        Utils.explicitWait(driver, ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//table//*[text()=' " +labelParam +"']/../*[2]")), 10);
-        WebElement name = driver.findElement(By.xpath("//table//*[text()=' " +labelParam +"']/../*[2]"));
-        return name.getText();}
+        Utils.explicitWait(driver, ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//table//*[text()='" + labelParam + "']/../*[2]")), 10);
+        WebElement name = driver.findElement(By.xpath("//table//*[text()='" + labelParam + "']/../*[2]"));
+        return name.getText();
+    }
 
     public void setState(String stateParam){
         scrollToElement(state);

@@ -68,7 +68,6 @@ public class FormPom {
     public void setState(String stateParam){
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // Scroll to state dropdown
         scrollToElement(state);
 
         // Wait and click state dropdown
@@ -102,6 +101,7 @@ public class FormPom {
                 By.xpath("//*[@id='hobbiesWrapper']//label[text()='" + hobbyParam + "']")
         );
         hobby.click();
+        System.out.printf("helo");
     }
 
     public void setUserNumber(String numberParam){

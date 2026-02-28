@@ -1,6 +1,8 @@
 version: '3'
 services:
   selenoid:
+  image: selenoid/vnc_chrome:128.0
+      container_name: demoqa-selenoid-1
     network_mode: bridge
     image: aerokube/selenoid:latest-release
     volumes:

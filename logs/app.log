@@ -22,3 +22,4 @@
 16:28:00.143 [main] INFO  org.example.utils.Utils - Waiting with explicit wait: 10 seconds
 16:28:09.564 [main] INFO  org.example.testng.FormTest - Finish Test
 16:28:09.574 [main] INFO  org.example.testng.FormTest - Start After Method
+16:38:33.837 [main] INFO  org.example.testng.FormTest - Start Before Method

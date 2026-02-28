@@ -66,12 +66,27 @@ public class FormPom {
     }
 
     public void setState(String stateParam){
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        // Scroll to state dropdown
         scrollToElement(state);
+
+        // Wait and click state dropdown
+        wait.until(ExpectedConditions.elementToBeClickable(state));
         state.click();
-        WebElement dropstate = driver.findElement(
-                By.xpath("//*[text()='" + stateParam + "']")
+
+        // Find the state option
+        WebElement dropState = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//div[contains(@class,'menu')]//*[text()='" + stateParam + "']")
+                )
         );
-        dropstate.click();
+
+        // Scroll to the option (important!)
+        scrollToElement(dropState);
+
+        // Click option
+        dropState.click();
     }
 
     public void setCity(String cityParam){

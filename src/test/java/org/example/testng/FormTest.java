@@ -61,6 +61,7 @@ public class FormTest {
         formPom.setDate(DATE);
         formPom.setSubject(SUBJECT);
         formPom.setHobby(HOBBY);
+        formPom.pause(2000);
         formPom.setState(STATE);
         formPom.setCity(CITY);
         formPom.clickSubmit();

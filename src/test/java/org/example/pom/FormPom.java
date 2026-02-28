@@ -101,7 +101,6 @@ public class FormPom {
                 By.xpath("//*[@id='hobbiesWrapper']//label[text()='" + hobbyParam + "']")
         );
         hobby.click();
-        System.out.printf("helo");
     }
 
     public void setUserNumber(String numberParam){

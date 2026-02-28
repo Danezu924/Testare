@@ -74,6 +74,7 @@ public class FormTest {
         String actualName = formPom.getFinalData("Student Name");
 
         Assert.assertEquals(actualName, FirstName + " " + LastName);
+        formPom.pause(5000);
 
         logger.info("Finish Test");
     }

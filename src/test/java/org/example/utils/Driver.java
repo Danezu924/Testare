@@ -13,7 +13,7 @@ import java.util.HashMap;
 
 public class Driver {
     static public WebDriver getAutoLocalDriver() {
-        WebDriverManager.chromedriver().setup(); // sets up ChromeDriver automatically
+        WebDriverManager.chromedriver().setup();
         return new ChromeDriver();
     }
 
@@ -28,23 +28,23 @@ public class Driver {
         ChromeOptions options = new ChromeOptions();
         options.setCapability("browserVersion", "128.0");
         options.setCapability("selenoid:options", new HashMap<String, Object>() {{
-            /* How to add test badge */
+
             put("name", "Test badge...");
 
-            /* How to set session timeout */
+
             put("sessionTimeout", "15m");
 
-            /* How to set timezone */
+
             put("env", new ArrayList<String>() {{
                 add("TZ=UTC");
             }});
 
-            /* How to add "trash" button */
+
             put("labels", new HashMap<String, Object>() {{
                 put("manual", "true");
             }});
 
-            /* How to enable video recording */
+
             put("enableVideo", true);
             put("enableVNC", true);
             put("enableLog", true);

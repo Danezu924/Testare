@@ -22,12 +22,12 @@ public class FormTest {
 
     public static WebDriver driver;
     public static String Url = "https://demoqa.com/";
-    public static String FirstName = "Adrian";
-    public static String LastName = "Tocarciuc";
-    public static String Email = "adrian@gmail.com";
+    public static String FirstName = "Gritcu";
+    public static String LastName = "Bogdan";
+    public static String Email = "gritcub@gmail.com";
     public static String Gender = "Male";
     public static String NUMBER = "0123456789";
-    public static String DATE = "23 Apr 2001";
+    public static String DATE = "11 Sep 2001";
     public static String SUBJECT = "Maths";
     public static String HOBBY = "Sports";
     public static String STATE = "Rajasthan";
@@ -36,7 +36,7 @@ public class FormTest {
     @BeforeMethod
     public void beforeMethod() throws MalformedURLException {
         logger.info("Start Before Method");
-//        driver = Driver.getAutoLocalDriver();
+
         driver = Driver.getRemoteDriver();
         driver.manage().window().maximize();
     }

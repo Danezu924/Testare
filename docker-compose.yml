@@ -1,4 +1,3 @@
-version: '3'
 services:
   selenoid:
     network_mode: bridge
@@ -10,7 +9,7 @@ services:
       - "./logs:/opt/selenoid/logs"
     environment:
       - DOCKER_API_VERSION=1.45
-      - OVERRIDE_VIDEO_OUTPUT_DIR=$TASK_FOLDER/video
+      - OVERRIDE_VIDEO_OUTPUT_DIR=D:/IntelliJ IDEA 2024.3.1.1/Projects/testare1b/testare1b/video
     command: ["-conf", "/etc/selenoid/browsers.json", "-video-output-dir", "/opt/selenoid/video", "-log-output-dir", "/opt/selenoid/logs"]
     shm_size: '2gb'
     ports:

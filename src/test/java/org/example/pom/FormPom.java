@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-//import static jdk.internal.agent.Agent.getText;
+
 
 public class FormPom {
 
@@ -70,21 +70,21 @@ public class FormPom {
 
         scrollToElement(state);
 
-        // Wait and click state dropdown
+
         wait.until(ExpectedConditions.elementToBeClickable(state));
         state.click();
 
-        // Find the state option
+
         WebElement dropState = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
                         By.xpath("//div[contains(@class,'menu')]//*[text()='" + stateParam + "']")
                 )
         );
 
-        // Scroll to the option (important!)
+
         scrollToElement(dropState);
 
-        // Click option
+
         dropState.click();
     }
 

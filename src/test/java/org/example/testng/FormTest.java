@@ -26,7 +26,7 @@ public class FormTest {
     public static String LastName = "Bogdan";
     public static String Email = "gritcub@gmail.com";
     public static String Gender = "Male";
-    public static String NUMBER = "0123456789";
+    public static String NUMBER = "0123456779";
     public static String DATE = "11 Sep 2001";
     public static String SUBJECT = "Maths";
     public static String HOBBY = "Sports";
@@ -37,6 +37,7 @@ public class FormTest {
     public void beforeMethod() throws MalformedURLException {
         logger.info("Start Before Method");
 
+//        driver = Driver.getAutoLocalDriver();
         driver = Driver.getRemoteDriver();
         driver.manage().window().maximize();
     }

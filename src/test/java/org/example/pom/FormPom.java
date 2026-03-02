@@ -1,5 +1,7 @@
 package org.example.pom;
 
+import io.qameta.allure.Allure;
+import io.qameta.allure.Step;
 import org.example.utils.Utils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
@@ -7,6 +9,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.ByteArrayInputStream;
 import java.time.Duration;
 
 
@@ -55,8 +58,13 @@ public class FormPom {
         PageFactory.initElements(driverParam, this);
     }
 
+
+    @Step("Click submit")
     public void clickSubmit() {
+
+        takeScreenshot("Before submit");
         submit.click();
+        takeScreenshot("After submit");
     }
 
     public String getFinalData(String labelParam){
@@ -65,7 +73,10 @@ public class FormPom {
         return name.getText();
     }
 
+    @Step("Set state")
     public void setState(String stateParam){
+
+        takeScreenshot("Before state");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
         scrollToElement(state);
@@ -86,60 +97,105 @@ public class FormPom {
 
 
         dropState.click();
+
+        takeScreenshot("After state");
     }
 
+    private void takeScreenshot(String stepName) {
+        try {
+            byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+            Allure.addAttachment(stepName, "image/png", new ByteArrayInputStream(screenshot), ".png");
+        } catch (Exception e) {
+            Allure.addAttachment("Screenshot Error", e.toString());
+        }
+    }
+
+
+    @Step("Set city")
     public void setCity(String cityParam){
+        takeScreenshot("Before set city");
         city.click();
         WebElement dropCity = driver.findElement(
                 By.xpath("//*[text()='" + cityParam + "']")
         );
         dropCity.click();
+        takeScreenshot("After set city");
     }
 
+    @Step("Set hobby")
     public void setHobby(String hobbyParam){
+        takeScreenshot("Before hobby");
         WebElement hobby = driver.findElement(
                 By.xpath("//*[@id='hobbiesWrapper']//label[text()='" + hobbyParam + "']")
         );
         hobby.click();
+        takeScreenshot("After hobby");
     }
 
+    @Step("set user number")
     public void setUserNumber(String numberParam){
+        takeScreenshot("Before user number");
         userNumber.clear();
         userNumber.sendKeys(numberParam);
+        takeScreenshot("After user number");
     }
 
+    @Step("Set subject")
     public void setSubject(String subjectParam){
+
+        takeScreenshot("Before setSubject");
+
         subjectsInput.clear();
         subjectsInput.sendKeys(subjectParam);
         subjectsInput.sendKeys(Keys.ENTER);
+
+        takeScreenshot("After setSubject");
     }
 
+    @Step("Set date")
     public void setDate(String dateParam){
+        takeScreenshot("Before setDate");
         dateOfBirthInput.sendKeys(Keys.CONTROL, "a");
         dateOfBirthInput.sendKeys(dateParam);
         dateOfBirthInput.sendKeys(Keys.ENTER);
+        takeScreenshot("After setDate");
     }
 
+    @Step("Set gender")
     public void setGender(String genderParam){
+        takeScreenshot("Before setGender");
         WebElement gender = driver.findElement(
                 By.xpath("//*[@id='genterWrapper']//label[text()='" + genderParam + "']")
         );
         gender.click();
+
+        takeScreenshot("After setGender");
     }
 
+    @Step("Set first name")
     public void setFirstName(String firstNameParam){
+        takeScreenshot("Before set first name");
         firstName.clear();
         firstName.sendKeys(firstNameParam);
+        takeScreenshot("After set first name");
     }
 
+    @Step("Set Last Name")
     public void setLastName(String lastNameParam){
+
+        takeScreenshot("Before set last name");
         lastName.clear();
         lastName.sendKeys(lastNameParam);
+        takeScreenshot("After set last name");
     }
 
+    @Step("Set email")
     public void setUserEmail(String userEmailParam){
+
+        takeScreenshot("Before set email");
         userEmail.clear();
         userEmail.sendKeys(userEmailParam);
+        takeScreenshot("After set email");
     }
 
     public void clickForms(){

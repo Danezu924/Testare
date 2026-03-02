@@ -54,8 +54,14 @@ public class FormTest {
         formPom.clickForms();
         formPom.pause(2000);
         formPom.clickPracticeForm();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        // Increased to 30s for CI environments where page load is slower
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#firstName")));
+
+        // Remove ads/overlays before interacting with the form
+        formPom.closeAdvert();
+        formPom.pause(1000);
 
         formPom.setFirstName(FirstName);
         logger.info("First Name set");

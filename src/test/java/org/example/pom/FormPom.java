@@ -12,12 +12,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.io.ByteArrayInputStream;
 import java.time.Duration;
 
-
-
 public class FormPom {
 
     private WebDriver driver;
     public JavascriptExecutor js;
+    private static final int DEFAULT_WAIT = 30;
 
     @FindBy(xpath = "//*[text()='Forms']")
     WebElement form;
@@ -52,39 +51,40 @@ public class FormPom {
     @FindBy(id = "submit")
     WebElement submit;
 
-    public FormPom(WebDriver driverParam){
+    public FormPom(WebDriver driverParam) {
         driver = driverParam;
         js = (JavascriptExecutor) driver;
         PageFactory.initElements(driverParam, this);
     }
 
-
     @Step("Click submit")
     public void clickSubmit() {
-
         takeScreenshot("Before submit");
+        // Scroll to submit and remove any overlays before clicking
+        closeAdvert();
+        scrollToElement(submit);
+        new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_WAIT))
+                .until(ExpectedConditions.elementToBeClickable(submit));
         submit.click();
         takeScreenshot("After submit");
     }
 
-    public String getFinalData(String labelParam){
-        Utils.explicitWait(driver, ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//table//*[text()='" + labelParam + "']/../*[2]")), 10);
-        WebElement name = driver.findElement(By.xpath("//table//*[text()='" + labelParam + "']/../*[2]"));
+    public String getFinalData(String labelParam) {
+        Utils.explicitWait(driver, ExpectedConditions.visibilityOfAllElementsLocatedBy(
+                By.xpath("//table//*[text()='" + labelParam + "']/../*[2]")), DEFAULT_WAIT);
+        WebElement name = driver.findElement(
+                By.xpath("//table//*[text()='" + labelParam + "']/../*[2]"));
         return name.getText();
     }
 
     @Step("Set state")
-    public void setState(String stateParam){
-
+    public void setState(String stateParam) {
         takeScreenshot("Before state");
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_WAIT));
 
         scrollToElement(state);
-
-
         wait.until(ExpectedConditions.elementToBeClickable(state));
         state.click();
-
 
         WebElement dropState = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
@@ -92,12 +92,8 @@ public class FormPom {
                 )
         );
 
-
         scrollToElement(dropState);
-
-
         dropState.click();
-
         takeScreenshot("After state");
     }
 
@@ -110,30 +106,34 @@ public class FormPom {
         }
     }
 
-
     @Step("Set city")
-    public void setCity(String cityParam){
+    public void setCity(String cityParam) {
         takeScreenshot("Before set city");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_WAIT));
+        wait.until(ExpectedConditions.elementToBeClickable(city));
         city.click();
-        WebElement dropCity = driver.findElement(
-                By.xpath("//*[text()='" + cityParam + "']")
+        WebElement dropCity = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//*[text()='" + cityParam + "']")
+                )
         );
         dropCity.click();
         takeScreenshot("After set city");
     }
 
     @Step("Set hobby")
-    public void setHobby(String hobbyParam){
+    public void setHobby(String hobbyParam) {
         takeScreenshot("Before hobby");
-        WebElement hobby = driver.findElement(
-                By.xpath("//*[@id='hobbiesWrapper']//label[text()='" + hobbyParam + "']")
-        );
+        WebElement hobby = new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_WAIT))
+                .until(ExpectedConditions.elementToBeClickable(
+                        By.xpath("//*[@id='hobbiesWrapper']//label[text()='" + hobbyParam + "']")
+                ));
         hobby.click();
         takeScreenshot("After hobby");
     }
 
-    @Step("set user number")
-    public void setUserNumber(String numberParam){
+    @Step("Set user number")
+    public void setUserNumber(String numberParam) {
         takeScreenshot("Before user number");
         userNumber.clear();
         userNumber.sendKeys(numberParam);
@@ -141,19 +141,16 @@ public class FormPom {
     }
 
     @Step("Set subject")
-    public void setSubject(String subjectParam){
-
+    public void setSubject(String subjectParam) {
         takeScreenshot("Before setSubject");
-
         subjectsInput.clear();
         subjectsInput.sendKeys(subjectParam);
         subjectsInput.sendKeys(Keys.ENTER);
-
         takeScreenshot("After setSubject");
     }
 
     @Step("Set date")
-    public void setDate(String dateParam){
+    public void setDate(String dateParam) {
         takeScreenshot("Before setDate");
         dateOfBirthInput.sendKeys(Keys.CONTROL, "a");
         dateOfBirthInput.sendKeys(dateParam);
@@ -162,27 +159,28 @@ public class FormPom {
     }
 
     @Step("Set gender")
-    public void setGender(String genderParam){
+    public void setGender(String genderParam) {
         takeScreenshot("Before setGender");
-        WebElement gender = driver.findElement(
-                By.xpath("//*[@id='genterWrapper']//label[text()='" + genderParam + "']")
-        );
+        WebElement gender = new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_WAIT))
+                .until(ExpectedConditions.elementToBeClickable(
+                        By.xpath("//*[@id='genterWrapper']//label[text()='" + genderParam + "']")
+                ));
         gender.click();
-
         takeScreenshot("After setGender");
     }
 
     @Step("Set first name")
-    public void setFirstName(String firstNameParam){
+    public void setFirstName(String firstNameParam) {
         takeScreenshot("Before set first name");
+        new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_WAIT))
+                .until(ExpectedConditions.elementToBeClickable(firstName));
         firstName.clear();
         firstName.sendKeys(firstNameParam);
         takeScreenshot("After set first name");
     }
 
     @Step("Set Last Name")
-    public void setLastName(String lastNameParam){
-
+    public void setLastName(String lastNameParam) {
         takeScreenshot("Before set last name");
         lastName.clear();
         lastName.sendKeys(lastNameParam);
@@ -190,25 +188,25 @@ public class FormPom {
     }
 
     @Step("Set email")
-    public void setUserEmail(String userEmailParam){
-
+    public void setUserEmail(String userEmailParam) {
         takeScreenshot("Before set email");
         userEmail.clear();
         userEmail.sendKeys(userEmailParam);
         takeScreenshot("After set email");
     }
 
-    public void clickForms(){
+    public void clickForms() {
         js.executeScript("document.querySelector('.ad-container')?.remove();");
         js.executeScript("arguments[0].scrollIntoView(true);", form);
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_WAIT));
         wait.until(ExpectedConditions.elementToBeClickable(form));
-
         form.click();
     }
 
-    public void clickPracticeForm(){
+    public void clickPracticeForm() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_WAIT));
+        wait.until(ExpectedConditions.elementToBeClickable(practiceForm));
         practiceForm.click();
     }
 
@@ -223,15 +221,23 @@ public class FormPom {
     public void closeAdvert() {
         try {
             js.executeScript(
-                    "var elem = document.evaluate(\"//*[@id='adplus-anchor']\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;" +
-                            "if(elem) elem.remove();"
+                    "['#adplus-anchor', '.ad-container', '#Ad.Plus-Anchor-0', " +
+                            "'#Ad.Plus-Anchor-1', 'iframe[id*=\"google\"]', 'footer'].forEach(sel => {" +
+                            "  document.querySelectorAll(sel).forEach(el => el.remove());" +
+                            "});"
             );
         } catch (Exception ignored) {}
 
+        // Also remove any fixed/sticky overlays that block clicks
         try {
             js.executeScript(
-                    "var elem = document.evaluate(\"//footer\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;" +
-                            "if(elem) elem.remove();"
+                    "document.querySelectorAll('*').forEach(el => {" +
+                            "  const style = window.getComputedStyle(el);" +
+                            "  if ((style.position === 'fixed' || style.position === 'sticky') " +
+                            "      && el.tagName !== 'NAV' && el.id !== 'app') {" +
+                            "    el.remove();" +
+                            "  }" +
+                            "});"
             );
         } catch (Exception ignored) {}
     }

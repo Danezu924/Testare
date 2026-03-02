@@ -78,10 +78,31 @@ public class FormTest {
         formPom.setCity(CITY);
         formPom.clickSubmit();
 
-        String actualName = formPom.getFinalData("Student Name");
 
-        Assert.assertEquals(actualName, FirstName + " " + LastName);
-        formPom.pause(5000);
+
+        String actualName = formPom.getFinalData("Student Name");
+        Assert.assertEquals(actualName, FirstName + " " + LastName, "Name mismatch");
+
+        String actualEmail = formPom.getFinalData("Student Email");
+        Assert.assertEquals(actualEmail, Email, "Email mismatch");
+
+        String actualGender = formPom.getFinalData("Gender");
+        Assert.assertEquals(actualGender, Gender, "Gender mismatch");
+
+        String actualPhone = formPom.getFinalData("Mobile");
+        Assert.assertEquals(actualPhone, NUMBER, "Phone mismatch");
+
+        String actualDate = formPom.getFinalData("Date of Birth");
+        Assert.assertTrue(actualDate.contains("2007"), "Date mismatch");
+
+        String actualSubject = formPom.getFinalData("Subjects");
+        Assert.assertTrue(actualSubject.contains(SUBJECT), "Subject mismatch");
+
+        String actualHobby = formPom.getFinalData("Hobbies");
+        Assert.assertTrue(actualHobby.contains(HOBBY), "Hobby mismatch");
+
+        String actualStateCity = formPom.getFinalData("State and City");
+        Assert.assertEquals(actualStateCity, STATE + " " + CITY, "State and City mismatch");
 
         logger.info("Finish Test");
     }

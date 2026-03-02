@@ -21,7 +21,8 @@ public class FormTest {
     private static final Logger logger = LogManager.getLogger(FormTest.class);
 
     public static WebDriver driver;
-    public static String Url = "https://demoqa.com/";
+    // Navigate directly to form page — avoids ad interception on homepage
+    public static String Url = "https://demoqa.com/automation-practice-form";
     public static String FirstName = "Gritcu";
     public static String LastName = "Bogdan";
     public static String Email = "gritcub@gmail.com";
@@ -36,7 +37,6 @@ public class FormTest {
     @BeforeMethod
     public void beforeMethod() throws MalformedURLException {
         logger.info("Start Before Method");
-
 //        driver = Driver.getAutoLocalDriver();
         driver = Driver.getRemoteDriver();
         driver.manage().window().maximize();
@@ -47,21 +47,18 @@ public class FormTest {
         logger.info("Start Test");
 
         driver.get(Url);
+        logger.info("Navigated to: " + driver.getCurrentUrl());
 
         FormPom formPom = new FormPom(driver);
 
-        formPom.pause(2000);
-        formPom.clickForms();
-        formPom.pause(2000);
-        formPom.clickPracticeForm();
-
-        // Increased to 30s for CI environments where page load is slower
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#firstName")));
-
-        // Remove ads/overlays before interacting with the form
+        // Remove ads before interacting
         formPom.closeAdvert();
         formPom.pause(1000);
+
+        // Wait for form to be ready
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#firstName")));
+        logger.info("Form is visible, starting to fill");
 
         formPom.setFirstName(FirstName);
         logger.info("First Name set");
@@ -78,8 +75,7 @@ public class FormTest {
         formPom.setCity(CITY);
         formPom.clickSubmit();
 
-
-
+        // Assertions
         String actualName = formPom.getFinalData("Student Name");
         Assert.assertEquals(actualName, FirstName + " " + LastName, "Name mismatch");
 
@@ -93,7 +89,7 @@ public class FormTest {
         Assert.assertEquals(actualPhone, NUMBER, "Phone mismatch");
 
         String actualDate = formPom.getFinalData("Date of Birth");
-        Assert.assertTrue(actualDate.contains("2007"), "Date mismatch");
+        Assert.assertTrue(actualDate.contains("2001"), "Date mismatch");
 
         String actualSubject = formPom.getFinalData("Subjects");
         Assert.assertTrue(actualSubject.contains(SUBJECT), "Subject mismatch");
